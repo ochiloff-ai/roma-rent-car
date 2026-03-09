@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Roma Rent Car | Premium Car Rental</title>
+    <!-- Tailwind CSS CDN with Plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <!-- BEGIN: Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#0d7ff2',
+                        dark: '#0a0a0a',
+                        surface: '#121212',
+                        'surface-accent': '#1e1e1e',
+                    },
+                    borderRadius: {
+                        'custom': '8px',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- END: Custom Configuration -->
+    <style data-purpose="custom-styles">
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+        }
+
+        .car-card-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .accent-gradient {
+            background: linear-gradient(135deg, #0d7ff2 0%, #0056b3 100%);
+        }
+
+        .overlay-dark {
+            background: linear-gradient(to top, rgba(10, 10, 10, 1) 0%, rgba(10, 10, 10, 0.4) 60%, rgba(10, 10, 10, 0.2) 100%);
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased overflow-x-hidden">
+    <!-- BEGIN: Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-dark/80 backdrop-blur-md border-b border-white/10"
+        data-purpose="main-navigation">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <div class="w-8 h-8 accent-gradient rounded-custom flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="2"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight">Roma <span class="text-brand">Rent
+                            Car</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a class="text-white hover:text-brand px-3 py-2 text-sm font-medium transition-colors"
+                            href="#">Home</a>
+                        <a class="text-gray-300 hover:text-brand px-3 py-2 text-sm font-medium transition-colors"
+                            href="#car-types">Car Types</a>
+                        <a class="text-gray-300 hover:text-brand px-3 py-2 text-sm font-medium transition-colors"
+                            href="#available-cars">Available Cars</a>
+                        <a class="text-gray-300 hover:text-brand px-3 py-2 text-sm font-medium transition-colors"
+                            href="#pricing">Pricing</a>
+                        <a class="text-gray-300 hover:text-brand px-3 py-2 text-sm font-medium transition-colors"
+                            href="#why-choose-us">Why Choose Us</a>
+                        <a class="text-gray-300 hover:text-brand px-3 py-2 text-sm font-medium transition-colors"
+                            href="#contact">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <!-- Mobile menu button logic would go here -->
+                    <button class="text-gray-400 hover:text-white p-2">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="2"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- END: Navigation -->
+
+    <!-- BEGIN: Hero Section -->
+    <section class="relative h-screen flex items-center overflow-hidden" data-purpose="hero-section" id="home">
+        <!-- Hero Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img alt="Sleek Luxury Car" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQdfXOnzWK3nO9qNFu73S2-elS0oYyfTDTJmM2sXvosrxqjFWD5_aLBmJ0RKWxNbmBwjwuGBb4Sw_pt90nYO2UaJlzSZFPYAT2JyHZs1GpCkIivQcq3RHnV9Jki6UDBb-Se4KLqTrwl40ZucZ5fKiREHZis3yY3YFfh8TbFTZ9DpULsm9qXNPOOyuaeCrXc95aCBFmpsc213zijlfonRttwn8o_8AScBV9_ylfOFCZMeid8lbbSeItOgBUuIGfK40momJlFGC_JIo" />
+            <div class="absolute inset-0 overlay-dark"></div>
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-2xl">
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight mb-6">
+                    Rent Your <span class="text-brand">Dream Car</span> Today
+                </h1>
+                <p class="text-xl text-gray-300 mb-10 max-w-lg">
+                    Fast and affordable car rental at your fingertips. Experience premium luxury and ultimate comfort on
+                    every journey.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a class="accent-gradient hover:opacity-90 text-white px-8 py-4 rounded-custom font-bold text-lg transition-all transform hover:scale-105"
+                        href="#available-cars">
+                        Browse Cars
+                    </a>
+                    <button
+                        class="bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white border border-white/20 px-8 py-4 rounded-custom font-bold text-lg transition-all">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END: Hero Section -->
+
+    <main class="relative z-10 bg-dark">
+        <!-- BEGIN: Car Types -->
+        <section class="py-24 bg-surface" data-purpose="car-categories" id="car-types">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-brand font-bold tracking-widest uppercase text-sm mb-3">Categories</h2>
+                    <p class="text-4xl font-extrabold text-white">Choose Your Style</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Economy -->
+                    <div class="group relative h-80 overflow-hidden rounded-custom cursor-pointer">
+                        <img alt="Economy Car"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvyqRFrlZst8tOR7XZSRJzusmOuswaQ6KjyVoGLIZHOcXOttiwiy7Lwc7tWDb16LNBbT5EWKKkMYh7doDIRqH9FLEDfymJBIt4apEx3I_trtAurVeFh80JoKLd2fvTDNTaGP2HDnLEHi9OXlgFy0fb3cJB_e5erNVU27XnSVL3EQwoP7B-coo5XLrnelIke7HpHMUMJhqpdodxy6PhoXvgCf4SpwKVjOCD7HInM2dToq5RumKc7mWcyh0Tl7Ig5SNUIPALMyXdDeI" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/40 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <h3 class="text-2xl font-bold text-white">Economy</h3>
+                            <p class="text-gray-300 text-sm">Efficient &amp; Practical</p>
+                        </div>
+                    </div>
+                    <!-- SUV -->
+                    <div class="group relative h-80 overflow-hidden rounded-custom cursor-pointer">
+                        <img alt="SUV"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCk89Q2Dv8qHdjL0V4DhvE4g0Hf8UIAV0Hw1A19ZQ6gnA4gpRQiU3Hx37e2fMFrLE2epsQzgvCwZRXe-QeY-x2eo77PzdxRtqggQAbkeDdO8ObKJ-msDvxNKm1WJ5ksbOgxjS3P1FIuhcGlWoU3ue521E0ExjFDms4lZpfYgkteYqYSCSCZveUHZd6az1msopG9OHl3KsOeY6NVgoCqB7YTfNSwMwUS-BQ-nt4Cxdq8K7uUawsIwnfKwcCms7_jat4bmiOCqAq6BBM" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/40 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <h3 class="text-2xl font-bold text-white">SUV</h3>
+                            <p class="text-gray-300 text-sm">Spacious &amp; Powerful</p>
+                        </div>
+                    </div>
+                    <!-- Luxury -->
+                    <div class="group relative h-80 overflow-hidden rounded-custom cursor-pointer">
+                        <img alt="Luxury Car"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGoHwP38BN-GbzC-0BnHArmac5nFT5DrdJt7CTXj-p2ZRACBRjI9Qorv72VCtoTYLP6rbtDvrp7AjEaG5EXkE04DY0eEQFQ1jXfGZ_twQ-PdAoqX0dU-0gAU4v-yjooiYj7fw3CRDaVn7eFL_8EEexWrp9NmQ2IUtzR6IBpbsll9EGGudL-nIi_kNGP0JQ56JH0Ix-tem2FqP4Wv7-fOt_qZTV1uptlUkagI84ULMNrUjTjdCvUDFoHRQuNXOTGYvZ6EEd9437B1M" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/40 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <h3 class="text-2xl font-bold text-white">Luxury</h3>
+                            <p class="text-gray-300 text-sm">Premium &amp; Elegant</p>
+                        </div>
+                    </div>
+                    <!-- Electric -->
+                    <div class="group relative h-80 overflow-hidden rounded-custom cursor-pointer">
+                        <img alt="Electric Car"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ-zpCsPWBfandQJmHXpMHsBRVSJgYZRr3RZ86nLF4c3FilsNAzunHJ8KbNKLUEZKKhke6pTvX32tCSwaED97LVnVj4mrxpkuqd-Qg8P19lNFokUZKcaSLGVO2nAl34HGFlReu5eZG6-LyBf2wu3W8ek9wDowilL4rAmuTxRLvmMe_CFzXB_eNgeszBa_iQOVx1NR1i2U3F0nM3Xhcd5VRnuEOXPSwhvAaozP-jrLwY2Ld8t5aCeOqXoV_YxBK72_UeJN4yWRneRA" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/40 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <h3 class="text-2xl font-bold text-white">Electric</h3>
+                            <p class="text-gray-300 text-sm">Future &amp; Eco-Friendly</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END: Car Types -->
+
+        <!-- BEGIN: Available Cars -->
+        <section class="py-24" data-purpose="car-listings" id="available-cars">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-end mb-12">
+                    <div>
+                        <h2 class="text-brand font-bold tracking-widest uppercase text-sm mb-3">Our Fleet</h2>
+                        <p class="text-4xl font-extrabold text-white">Available Cars</p>
+                    </div>
+                    <a class="text-brand font-semibold hover:underline flex items-center gap-2" href="#">
+                        View All Cars
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+                            </path>
+                        </svg>
+                    </a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Toyota Corolla -->
+                    <div class="bg-surface border border-white/5 rounded-custom overflow-hidden car-card-shadow group"
+                        data-purpose="car-card">
+                        <div class="h-52 overflow-hidden">
+                            <img alt="Toyota Corolla"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr4p2WsKAYS1Ut-Xn3NNukKu1fcrhcsz2NcjWpt5tuL8fqJFqtp1FLDk-y14gwy6Zrc2AiPbkmQDpD2pHkJjuELBZ47gjdZ-9lIBzTwOgwV_ZVE2Dyf2dqHmmVfJGlHh6KBrsoIIEiKljvnN5C7sIvW_ionftT7uBTwzypLVFuRTiWBXVUvr8ScGC4odhjSzVqg-teMqcfALBrBej96xulx-cDGK9VjjT62tBGf6xosk-AIjBgwVxSRtngNwwXxrTcbzV9wt3qT8I" />
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <span class="text-xs font-bold text-brand uppercase tracking-tighter">Economy</span>
+                                    <h3 class="text-xl font-bold text-white">Toyota Corolla</h3>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-2xl font-bold text-brand">$45</span>
+                                    <span class="text-gray-400 text-sm">/day</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-400 text-sm mb-6">Reliable, fuel-efficient, and smooth for daily
+                                commuting or city travel.</p>
+                            <button
+                                class="w-full bg-brand hover:bg-brand/90 text-white font-bold py-3 rounded-custom transition-colors">Rent
+                                Now</button>
+                        </div>
+                    </div>
+                    <!-- Hyundai Elantra -->
+                    <div class="bg-surface border border-white/5 rounded-custom overflow-hidden car-card-shadow group"
+                        data-purpose="car-card">
+                        <div class="h-52 overflow-hidden">
+                            <img alt="Hyundai Elantra"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOI1AXG6FNsLyLAo6MBONxDg9qd1-pyS3mKh1TFf7GookvJsVTrRENPzjxLGZrdmXWNejTo9T3Ssq73LSDu6t7u1_QcH7qYiMa1NYWv3lhVEbnrb6E6ULOioQ-r2XhP5amzwJTpuqVeAK2_ZRhnIaS2d-49tLv6ccc_6FLGIWayX2xIpEFMA33J_4Uni48wf9cUHOLRFOZwfGw2lCO_yqpfs37F4tickwVly1e5rJ1t0Cx6nMjW7IcHMXQ_jvhgcKHo6R8LJnhBU0" />
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <span class="text-xs font-bold text-brand uppercase tracking-tighter">Economy</span>
+                                    <h3 class="text-xl font-bold text-white">Hyundai Elantra</h3>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-2xl font-bold text-brand">$40</span>
+                                    <span class="text-gray-400 text-sm">/day</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-400 text-sm mb-6">Compact and comfortable ride with modern features for
+                                long-distance cruising.</p>
+                            <button
+                                class="w-full bg-brand hover:bg-brand/90 text-white font-bold py-3 rounded-custom transition-colors">Rent
+                                Now</button>
+                        </div>
+                    </div>
+                    <!-- BMW X5 -->
+                    <div class="bg-surface border border-white/5 rounded-custom overflow-hidden car-card-shadow group"
+                        data-purpose="car-card">
+                        <div class="h-52 overflow-hidden">
+                            <img alt="BMW X5"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCavq4hxkrADJQOFQRv_HMPMO_27H065CKQDkYmqCzvjrA0zUKv3tRo29fPe11QUNE5kZ6CvNG37olpBzioNTW4WLvMg826zbpzsYfDgIxuI73CRi7kF1UpdAsePYBM31tSDuD_iy_UBxb97TLX2ERELqf385nfL01JOiSD26bujmb1kllmZigeM7ImWcuFrSfic5vOBtilfz7SlFApiQwRtRDrdkqRfYSK_IF10wZRNe6tGjHVgY0W6yGAZhlwEajTIZBxy-BEh8U" />
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <span class="text-xs font-bold text-brand uppercase tracking-tighter">SUV</span>
+                                    <h3 class="text-xl font-bold text-white">BMW X5</h3>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-2xl font-bold text-brand">$120</span>
+                                    <span class="text-gray-400 text-sm">/day</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-400 text-sm mb-6">Luxury performance meet family utility with powerful
+                                engine options.</p>
+                            <button
+                                class="w-full bg-brand hover:bg-brand/90 text-white font-bold py-3 rounded-custom transition-colors">Rent
+                                Now</button>
+                        </div>
+                    </div>
+                    <!-- Mercedes C-Class -->
+                    <div class="bg-surface border border-white/5 rounded-custom overflow-hidden car-card-shadow group"
+                        data-purpose="car-card">
+                        <div class="h-52 overflow-hidden">
+                            <img alt="Mercedes C-Class"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYey1cgi7TPcLEWAezHk43q31xWoJ2vFG7EFZIt4UK4aW-1o8C7_8y8SJp3zOBsTdM9Nra6-d-3wD9xsJlQDb0BSbNos6H3KybhRdjl0-Ca1y-W459Di03fyABRN78e-fWpvdPhdV2Xzw_BrORLq2Gv_RWlI258UW6XylWvyQtuNvqniIcwN2r81LiWsYtGc-ZsLXy3xMj2LnzRMpyXadF_GJ0uMR4ZaDfrJEaxO1L7shsWphkEOE67gJXD9jPvkP399dhBqFdzkY" />
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <span class="text-xs font-bold text-brand uppercase tracking-tighter">Luxury</span>
+                                    <h3 class="text-xl font-bold text-white">Mercedes C-Class</h3>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-2xl font-bold text-brand">$150</span>
+                                    <span class="text-gray-400 text-sm">/day</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-400 text-sm mb-6">Unrivaled luxury and cutting-edge technology for the
+                                ultimate driving experience.</p>
+                            <button
+                                class="w-full bg-brand hover:bg-brand/90 text-white font-bold py-3 rounded-custom transition-colors">Rent
+                                Now</button>
+                        </div>
+                    </div>
+                    <!-- Tesla Model 3 -->
+                    <div class="bg-surface border border-white/5 rounded-custom overflow-hidden car-card-shadow group"
+                        data-purpose="car-card">
+                        <div class="h-52 overflow-hidden">
+                            <img alt="Tesla Model 3"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBekjWzesSF_w0SdcS00UrJsStBh3JOQ30adtAh0KQD63hLVHc6kFsWjXkX54JTGujws42h0YrqmtIFERXqldyPjZEeUnNupswlDf6McW5B8agl9g-4jDk9Xj0TTq-Rv0ikO3nKLz3KgnyYv6MMFmzPpDNMXjAEjFS5JymQHfttcILb7Ta_mFFtv_C9LyDnaBeaxuhsZ8mWIXKwsKy_v3onfnoldE9vhz4hG96v0Iwh_cvUWh9VQtNyLDwGvsbm23FL36AnDRyhx8w" />
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <span
+                                        class="text-xs font-bold text-brand uppercase tracking-tighter">Electric</span>
+                                    <h3 class="text-xl font-bold text-white">Tesla Model 3</h3>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-2xl font-bold text-brand">$130</span>
+                                    <span class="text-gray-400 text-sm">/day</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-400 text-sm mb-6">Fully electric performance with minimalist design and
+                                amazing acceleration.</p>
+                            <button
+                                class="w-full bg-brand hover:bg-brand/90 text-white font-bold py-3 rounded-custom transition-colors">Rent
+                                Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END: Available Cars -->
+
+        <!-- BEGIN: Pricing Section -->
+        <section class="py-24 bg-surface-accent" data-purpose="pricing-plans" id="pricing">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-brand font-bold tracking-widest uppercase text-sm mb-3">Our Plans</h2>
+                    <p class="text-4xl font-extrabold text-white">Affordable Pricing</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Economy Card -->
+                    <div
+                        class="bg-surface p-8 border border-white/5 rounded-custom flex flex-col items-center text-center">
+                        <h3 class="text-2xl font-bold text-white mb-4">Economy</h3>
+                        <div class="mb-6">
+                            <span class="text-5xl font-extrabold text-white">$35</span>
+                            <span class="text-gray-400">/day</span>
+                        </div>
+                        <ul class="text-gray-400 space-y-4 mb-10 w-full">
+                            <li class="border-b border-white/10 pb-2">Compact Vehicles</li>
+                            <li class="border-b border-white/10 pb-2">Fuel Efficient</li>
+                            <li class="border-b border-white/10 pb-2">Standard Insurance</li>
+                            <li class="">Unlimited Miles</li>
+                        </ul>
+                        <button
+                            class="w-full py-4 px-6 border border-brand text-brand hover:bg-brand hover:text-white rounded-custom font-bold transition-all">Get
+                            Started</button>
+                    </div>
+                    <!-- Standard Card -->
+                    <div
+                        class="bg-brand/10 p-8 border-2 border-brand rounded-custom flex flex-col items-center text-center relative">
+                        <div
+                            class="absolute top-0 right-0 bg-brand text-white text-[10px] font-bold px-3 py-1 rounded-bl-custom uppercase tracking-wide">
+                            Popular</div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Standard</h3>
+                        <div class="mb-6">
+                            <span class="text-5xl font-extrabold text-white">$60</span>
+                            <span class="text-gray-400">/day</span>
+                        </div>
+                        <ul class="text-gray-200 space-y-4 mb-10 w-full">
+                            <li class="border-b border-white/10 pb-2">Sedans &amp; Small SUVs</li>
+                            <li class="border-b border-white/10 pb-2">Premium Comfort</li>
+                            <li class="border-b border-white/10 pb-2">Full Insurance</li>
+                            <li class="">24/7 Roadside Assist</li>
+                        </ul>
+                        <button
+                            class="w-full py-4 px-6 bg-brand text-white hover:opacity-90 rounded-custom font-bold transition-all">Get
+                            Started</button>
+                    </div>
+                    <!-- Luxury Card -->
+                    <div
+                        class="bg-surface p-8 border border-white/5 rounded-custom flex flex-col items-center text-center">
+                        <h3 class="text-2xl font-bold text-white mb-4">Luxury</h3>
+                        <div class="mb-6">
+                            <span class="text-5xl font-extrabold text-white">$120</span>
+                            <span class="text-gray-400">/day</span>
+                        </div>
+                        <ul class="text-gray-400 space-y-4 mb-10 w-full">
+                            <li class="border-b border-white/10 pb-2">Premium Brands</li>
+                            <li class="border-b border-white/10 pb-2">High Performance</li>
+                            <li class="border-b border-white/10 pb-2">VIP Concierge</li>
+                            <li class="">Airport Delivery</li>
+                        </ul>
+                        <button
+                            class="w-full py-4 px-6 border border-brand text-brand hover:bg-brand hover:text-white rounded-custom font-bold transition-all">Get
+                            Started</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END: Pricing Section -->
+
+        <!-- BEGIN: Why Choose Us -->
+        <section class="py-24 bg-dark" data-purpose="features" id="why-choose-us">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="text-brand font-bold tracking-widest uppercase text-sm mb-3">Core Values</h2>
+                        <p class="text-4xl font-extrabold text-white mb-8">Why Rent With Us?</p>
+                        <p class="text-gray-400 mb-12 text-lg">We provide the best car rental experience with a focus on
+                            quality, reliability, and customer satisfaction. Join thousands of happy drivers.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                            <!-- Feature 1 -->
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 flex-shrink-0 bg-brand/20 rounded-custom flex items-center justify-center text-brand">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                        <path
+                                            d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold text-lg mb-1">Affordable Prices</h4>
+                                    <p class="text-gray-400 text-sm">Best rates in the market guaranteed.</p>
+                                </div>
+                            </div>
+                            <!-- Feature 2 -->
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 flex-shrink-0 bg-brand/20 rounded-custom flex items-center justify-center text-brand">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                        <path
+                                            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                                            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold text-lg mb-1">Maintained Cars</h4>
+                                    <p class="text-gray-400 text-sm">Regularly inspected for safety.</p>
+                                </div>
+                            </div>
+                            <!-- Feature 3 -->
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 flex-shrink-0 bg-brand/20 rounded-custom flex items-center justify-center text-brand">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                        <path
+                                            d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"
+                                            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold text-lg mb-1">24/7 Support</h4>
+                                    <p class="text-gray-400 text-sm">We're always here to help you.</p>
+                                </div>
+                            </div>
+                            <!-- Feature 4 -->
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 flex-shrink-0 bg-brand/20 rounded-custom flex items-center justify-center text-brand">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                        <path
+                                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                                            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold text-lg mb-1">Easy Booking</h4>
+                                    <p class="text-gray-400 text-sm">Simple and fast reservation process.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute -top-10 -left-10 w-40 h-40 bg-brand/20 blur-3xl rounded-full"></div>
+                        <img alt="Why Choose Us" class="rounded-custom relative z-10 w-full h-auto shadow-2xl"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvp3T09pDWC8OOLJfJlIopbVorPh4MUrOunqkja4hOSgw7jBrQ5GkLkGOTO5fBXrejMZeMwrHZ_CIFe20jlMWT0oveBxt_gwUvmC55Ma7zZ3IjSL_bmXx2C0RQVIKeIB8hu9dD0lERauF57el7EUpRjkoQYFHh_27sNeCrt64bDLRxEmy4ST1P026mbCJHvFpTjnr7WBRobQK2gS2uS3XyyLvb8wNelRY9_a4UMvAgqvfiiJAQdzytFH9pbuqpueFNVDFtiMg92Ag" />
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END: Why Choose Us -->
+
+        <!-- BEGIN: Contact Section -->
+        <section class="py-24 bg-surface" data-purpose="contact-form" id="contact">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-brand font-bold tracking-widest uppercase text-sm mb-3">Get In Touch</h2>
+                        <p class="text-4xl font-extrabold text-white">Contact Us</p>
+                    </div>
+                    <form action="#" class="grid grid-cols-1 md:grid-cols-2 gap-6" method="POST">
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-gray-300" for="name">Name</label>
+                            <input
+                                class="w-full bg-dark border border-white/10 rounded-custom text-white focus:ring-brand focus:border-brand py-3"
+                                id="name" name="name" placeholder="John Doe" type="text" />
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-gray-300" for="phone">Phone</label>
+                            <input
+                                class="w-full bg-dark border border-white/10 rounded-custom text-white focus:ring-brand focus:border-brand py-3"
+                                id="phone" name="phone" placeholder="+1 (555) 000-0000" type="tel" />
+                        </div>
+                        <div class="md:col-span-2 space-y-2">
+                            <label class="text-sm font-medium text-gray-300" for="email">Email</label>
+                            <input
+                                class="w-full bg-dark border border-white/10 rounded-custom text-white focus:ring-brand focus:border-brand py-3"
+                                id="email" name="email" placeholder="john@example.com" type="email" />
+                        </div>
+                        <div class="md:col-span-2 space-y-2">
+                            <label class="text-sm font-medium text-gray-300" for="message">Message</label>
+                            <textarea
+                                class="w-full bg-dark border border-white/10 rounded-custom text-white focus:ring-brand focus:border-brand py-3"
+                                id="message" name="message" placeholder="Tell us about your rental needs..."
+                                rows="5"></textarea>
+                        </div>
+                        <div class="md:col-span-2">
+                            <button
+                                class="w-full accent-gradient text-white font-bold py-4 rounded-custom hover:opacity-90 transition-all text-lg"
+                                type="submit">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <!-- END: Contact Section -->
+    </main>
+
+    <!-- BEGIN: Footer -->
+    <footer class="bg-dark border-t border-white/10 py-12" data-purpose="site-footer">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 accent-gradient rounded-custom flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="2"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight text-white">Roma</span>
+                </div>
+                <div class="flex space-x-6">
+                    <a class="text-gray-400 hover:text-brand transition-colors" href="#"><span
+                            class="sr-only">Facebook</span><svg class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24">
+                            <path
+                                d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z">
+                            </path>
+                        </svg></a>
+                    <a class="text-gray-400 hover:text-brand transition-colors" href="#"><span
+                            class="sr-only">Instagram</span><svg class="h-6 w-6" fill="currentColor"
+                            viewbox="0 0 24 24">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z">
+                            </path>
+                        </svg></a>
+                    <a class="text-gray-400 hover:text-brand transition-colors" href="#"><span
+                            class="sr-only">Twitter</span><svg class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24">
+                            <path
+                                d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.84 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z">
+                            </path>
+                        </svg></a>
+                </div>
+                <p class="text-gray-500 text-sm">© 2023 Roma Rent Car. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- END: Footer -->
+</body>
+
+</html>
