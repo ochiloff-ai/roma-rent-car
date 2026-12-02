@@ -142,7 +142,7 @@
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     <!-- Economy -->
-                    <div class="group relative h-80 overflow-hidden rounded-custom cursor-pointer">
+                    <a href="?category=economy#available-cars" class="group relative h-80 overflow-hidden rounded-custom cursor-pointer block">
                         <img alt="Economy Car"
                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                             src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvyqRFrlZst8tOR7XZSRJzusmOuswaQ6KjyVoGLIZHOcXOttiwiy7Lwc7tWDb16LNBbT5EWKKkMYh7doDIRqH9FLEDfymJBIt4apEx3I_trtAurVeFh80JoKLd2fvTDNTaGP2HDnLEHi9OXlgFy0fb3cJB_e5erNVU27XnSVL3EQwoP7B-coo5XLrnelIke7HpHMUMJhqpdodxy6PhoXvgCf4SpwKVjOCD7HInM2dToq5RumKc7mWcyh0Tl7Ig5SNUIPALMyXdDeI" />
@@ -151,9 +151,9 @@
                             <h3 class="text-2xl font-bold text-white">Economy</h3>
                             <p class="text-gray-300 text-sm">Efficient &amp; Practical</p>
                         </div>
-                    </div>
+                    </a>
                     <!-- SUV -->
-                    <div class="group relative h-80 overflow-hidden rounded-custom cursor-pointer">
+                    <a href="?category=suv#available-cars" class="group relative h-80 overflow-hidden rounded-custom cursor-pointer block">
                         <img alt="SUV"
                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                             src="https://lh3.googleusercontent.com/aida-public/AB6AXuCk89Q2Dv8qHdjL0V4DhvE4g0Hf8UIAV0Hw1A19ZQ6gnA4gpRQiU3Hx37e2fMFrLE2epsQzgvCwZRXe-QeY-x2eo77PzdxRtqggQAbkeDdO8ObKJ-msDvxNKm1WJ5ksbOgxjS3P1FIuhcGlWoU3ue521E0ExjFDms4lZpfYgkteYqYSCSCZveUHZd6az1msopG9OHl3KsOeY6NVgoCqB7YTfNSwMwUS-BQ-nt4Cxdq8K7uUawsIwnfKwcCms7_jat4bmiOCqAq6BBM" />
@@ -162,9 +162,9 @@
                             <h3 class="text-2xl font-bold text-white">SUV</h3>
                             <p class="text-gray-300 text-sm">Spacious &amp; Powerful</p>
                         </div>
-                    </div>
+                    </a>
                     <!-- Luxury -->
-                    <div class="group relative h-80 overflow-hidden rounded-custom cursor-pointer">
+                    <a href="?category=luxury#available-cars" class="group relative h-80 overflow-hidden rounded-custom cursor-pointer block">
                         <img alt="Luxury Car"
                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                             src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGoHwP38BN-GbzC-0BnHArmac5nFT5DrdJt7CTXj-p2ZRACBRjI9Qorv72VCtoTYLP6rbtDvrp7AjEaG5EXkE04DY0eEQFQ1jXfGZ_twQ-PdAoqX0dU-0gAU4v-yjooiYj7fw3CRDaVn7eFL_8EEexWrp9NmQ2IUtzR6IBpbsll9EGGudL-nIi_kNGP0JQ56JH0Ix-tem2FqP4Wv7-fOt_qZTV1uptlUkagI84ULMNrUjTjdCvUDFoHRQuNXOTGYvZ6EEd9437B1M" />
@@ -173,9 +173,9 @@
                             <h3 class="text-2xl font-bold text-white">Luxury</h3>
                             <p class="text-gray-300 text-sm">Premium &amp; Elegant</p>
                         </div>
-                    </div>
+                    </a>
                     <!-- Electric -->
-                    <div class="group relative h-80 overflow-hidden rounded-custom cursor-pointer">
+                    <a href="?category=electric#available-cars" class="group relative h-80 overflow-hidden rounded-custom cursor-pointer block">
                         <img alt="Electric Car"
                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                             src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ-zpCsPWBfandQJmHXpMHsBRVSJgYZRr3RZ86nLF4c3FilsNAzunHJ8KbNKLUEZKKhke6pTvX32tCSwaED97LVnVj4mrxpkuqd-Qg8P19lNFokUZKcaSLGVO2nAl34HGFlReu5eZG6-LyBf2wu3W8ek9wDowilL4rAmuTxRLvmMe_CFzXB_eNgeszBa_iQOVx1NR1i2U3F0nM3Xhcd5VRnuEOXPSwhvAaozP-jrLwY2Ld8t5aCeOqXoV_YxBK72_UeJN4yWRneRA" />
@@ -184,7 +184,7 @@
                             <h3 class="text-2xl font-bold text-white">Electric</h3>
                             <p class="text-gray-300 text-sm">Future &amp; Eco-Friendly</p>
                         </div>
-                    </div>
+                    </a>
                 </div>
             </div>
         </section>
@@ -196,9 +196,9 @@
                 <div class="flex justify-between items-end mb-12">
                     <div>
                         <h2 class="text-brand font-bold tracking-widest uppercase text-sm mb-3">Our Fleet</h2>
-                        <p class="text-4xl font-extrabold text-white">Available Cars</p>
+                        <p class="text-4xl font-extrabold text-white">Available Cars{% if selected_category %} <span class="text-brand">· {{ selected_category|title }}</span>{% endif %}</p>
                     </div>
-                    <a class="text-brand font-semibold hover:underline flex items-center gap-2" href="#">
+                    <a class="text-brand font-semibold hover:underline flex items-center gap-2" href="{% url 'home' %}#available-cars">
                         View All Cars
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
                             <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
@@ -207,137 +207,36 @@
                     </a>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Toyota Corolla -->
+                    {% for car in cars %}
                     <div class="bg-surface border border-white/5 rounded-custom overflow-hidden car-card-shadow group"
                         data-purpose="car-card">
-                        <div class="h-52 overflow-hidden">
-                            <img alt="Toyota Corolla"
+                        <div class="h-52 overflow-hidden bg-surface-accent">
+                            {% if car.get_image %}
+                            <img alt="{{ car.name }}"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr4p2WsKAYS1Ut-Xn3NNukKu1fcrhcsz2NcjWpt5tuL8fqJFqtp1FLDk-y14gwy6Zrc2AiPbkmQDpD2pHkJjuELBZ47gjdZ-9lIBzTwOgwV_ZVE2Dyf2dqHmmVfJGlHh6KBrsoIIEiKljvnN5C7sIvW_ionftT7uBTwzypLVFuRTiWBXVUvr8ScGC4odhjSzVqg-teMqcfALBrBej96xulx-cDGK9VjjT62tBGf6xosk-AIjBgwVxSRtngNwwXxrTcbzV9wt3qT8I" />
+                                src="{{ car.get_image }}" />
+                            {% endif %}
                         </div>
                         <div class="p-6">
                             <div class="flex justify-between items-start mb-4">
                                 <div>
-                                    <span class="text-xs font-bold text-brand uppercase tracking-tighter">Economy</span>
-                                    <h3 class="text-xl font-bold text-white">Toyota Corolla</h3>
+                                    <span class="text-xs font-bold text-brand uppercase tracking-tighter">{{ car.get_category_display }}</span>
+                                    <h3 class="text-xl font-bold text-white">{{ car.name }}</h3>
                                 </div>
                                 <div class="text-right">
-                                    <span class="text-2xl font-bold text-brand">$45</span>
+                                    <span class="text-2xl font-bold text-brand">${{ car.price_per_day }}</span>
                                     <span class="text-gray-400 text-sm">/day</span>
                                 </div>
                             </div>
-                            <p class="text-gray-400 text-sm mb-6">Reliable, fuel-efficient, and smooth for daily
-                                commuting or city travel.</p>
-                            <button
-                                class="w-full bg-brand hover:bg-brand/90 text-white font-bold py-3 rounded-custom transition-colors">Rent
-                                Now</button>
+                            <p class="text-gray-400 text-sm mb-6">{{ car.description|truncatechars:110 }}</p>
+                            <a href="{% url 'car_detail' car.id %}"
+                                class="block text-center w-full bg-brand hover:bg-brand/90 text-white font-bold py-3 rounded-custom transition-colors">Rent
+                                Now</a>
                         </div>
                     </div>
-                    <!-- Hyundai Elantra -->
-                    <div class="bg-surface border border-white/5 rounded-custom overflow-hidden car-card-shadow group"
-                        data-purpose="car-card">
-                        <div class="h-52 overflow-hidden">
-                            <img alt="Hyundai Elantra"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOI1AXG6FNsLyLAo6MBONxDg9qd1-pyS3mKh1TFf7GookvJsVTrRENPzjxLGZrdmXWNejTo9T3Ssq73LSDu6t7u1_QcH7qYiMa1NYWv3lhVEbnrb6E6ULOioQ-r2XhP5amzwJTpuqVeAK2_ZRhnIaS2d-49tLv6ccc_6FLGIWayX2xIpEFMA33J_4Uni48wf9cUHOLRFOZwfGw2lCO_yqpfs37F4tickwVly1e5rJ1t0Cx6nMjW7IcHMXQ_jvhgcKHo6R8LJnhBU0" />
-                        </div>
-                        <div class="p-6">
-                            <div class="flex justify-between items-start mb-4">
-                                <div>
-                                    <span class="text-xs font-bold text-brand uppercase tracking-tighter">Economy</span>
-                                    <h3 class="text-xl font-bold text-white">Hyundai Elantra</h3>
-                                </div>
-                                <div class="text-right">
-                                    <span class="text-2xl font-bold text-brand">$40</span>
-                                    <span class="text-gray-400 text-sm">/day</span>
-                                </div>
-                            </div>
-                            <p class="text-gray-400 text-sm mb-6">Compact and comfortable ride with modern features for
-                                long-distance cruising.</p>
-                            <button
-                                class="w-full bg-brand hover:bg-brand/90 text-white font-bold py-3 rounded-custom transition-colors">Rent
-                                Now</button>
-                        </div>
-                    </div>
-                    <!-- BMW X5 -->
-                    <div class="bg-surface border border-white/5 rounded-custom overflow-hidden car-card-shadow group"
-                        data-purpose="car-card">
-                        <div class="h-52 overflow-hidden">
-                            <img alt="BMW X5"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCavq4hxkrADJQOFQRv_HMPMO_27H065CKQDkYmqCzvjrA0zUKv3tRo29fPe11QUNE5kZ6CvNG37olpBzioNTW4WLvMg826zbpzsYfDgIxuI73CRi7kF1UpdAsePYBM31tSDuD_iy_UBxb97TLX2ERELqf385nfL01JOiSD26bujmb1kllmZigeM7ImWcuFrSfic5vOBtilfz7SlFApiQwRtRDrdkqRfYSK_IF10wZRNe6tGjHVgY0W6yGAZhlwEajTIZBxy-BEh8U" />
-                        </div>
-                        <div class="p-6">
-                            <div class="flex justify-between items-start mb-4">
-                                <div>
-                                    <span class="text-xs font-bold text-brand uppercase tracking-tighter">SUV</span>
-                                    <h3 class="text-xl font-bold text-white">BMW X5</h3>
-                                </div>
-                                <div class="text-right">
-                                    <span class="text-2xl font-bold text-brand">$120</span>
-                                    <span class="text-gray-400 text-sm">/day</span>
-                                </div>
-                            </div>
-                            <p class="text-gray-400 text-sm mb-6">Luxury performance meet family utility with powerful
-                                engine options.</p>
-                            <button
-                                class="w-full bg-brand hover:bg-brand/90 text-white font-bold py-3 rounded-custom transition-colors">Rent
-                                Now</button>
-                        </div>
-                    </div>
-                    <!-- Mercedes C-Class -->
-                    <div class="bg-surface border border-white/5 rounded-custom overflow-hidden car-card-shadow group"
-                        data-purpose="car-card">
-                        <div class="h-52 overflow-hidden">
-                            <img alt="Mercedes C-Class"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYey1cgi7TPcLEWAezHk43q31xWoJ2vFG7EFZIt4UK4aW-1o8C7_8y8SJp3zOBsTdM9Nra6-d-3wD9xsJlQDb0BSbNos6H3KybhRdjl0-Ca1y-W459Di03fyABRN78e-fWpvdPhdV2Xzw_BrORLq2Gv_RWlI258UW6XylWvyQtuNvqniIcwN2r81LiWsYtGc-ZsLXy3xMj2LnzRMpyXadF_GJ0uMR4ZaDfrJEaxO1L7shsWphkEOE67gJXD9jPvkP399dhBqFdzkY" />
-                        </div>
-                        <div class="p-6">
-                            <div class="flex justify-between items-start mb-4">
-                                <div>
-                                    <span class="text-xs font-bold text-brand uppercase tracking-tighter">Luxury</span>
-                                    <h3 class="text-xl font-bold text-white">Mercedes C-Class</h3>
-                                </div>
-                                <div class="text-right">
-                                    <span class="text-2xl font-bold text-brand">$150</span>
-                                    <span class="text-gray-400 text-sm">/day</span>
-                                </div>
-                            </div>
-                            <p class="text-gray-400 text-sm mb-6">Unrivaled luxury and cutting-edge technology for the
-                                ultimate driving experience.</p>
-                            <button
-                                class="w-full bg-brand hover:bg-brand/90 text-white font-bold py-3 rounded-custom transition-colors">Rent
-                                Now</button>
-                        </div>
-                    </div>
-                    <!-- Tesla Model 3 -->
-                    <div class="bg-surface border border-white/5 rounded-custom overflow-hidden car-card-shadow group"
-                        data-purpose="car-card">
-                        <div class="h-52 overflow-hidden">
-                            <img alt="Tesla Model 3"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBekjWzesSF_w0SdcS00UrJsStBh3JOQ30adtAh0KQD63hLVHc6kFsWjXkX54JTGujws42h0YrqmtIFERXqldyPjZEeUnNupswlDf6McW5B8agl9g-4jDk9Xj0TTq-Rv0ikO3nKLz3KgnyYv6MMFmzPpDNMXjAEjFS5JymQHfttcILb7Ta_mFFtv_C9LyDnaBeaxuhsZ8mWIXKwsKy_v3onfnoldE9vhz4hG96v0Iwh_cvUWh9VQtNyLDwGvsbm23FL36AnDRyhx8w" />
-                        </div>
-                        <div class="p-6">
-                            <div class="flex justify-between items-start mb-4">
-                                <div>
-                                    <span
-                                        class="text-xs font-bold text-brand uppercase tracking-tighter">Electric</span>
-                                    <h3 class="text-xl font-bold text-white">Tesla Model 3</h3>
-                                </div>
-                                <div class="text-right">
-                                    <span class="text-2xl font-bold text-brand">$130</span>
-                                    <span class="text-gray-400 text-sm">/day</span>
-                                </div>
-                            </div>
-                            <p class="text-gray-400 text-sm mb-6">Fully electric performance with minimalist design and
-                                amazing acceleration.</p>
-                            <button
-                                class="w-full bg-brand hover:bg-brand/90 text-white font-bold py-3 rounded-custom transition-colors">Rent
-                                Now</button>
-                        </div>
-                    </div>
+                    {% empty %}
+                    <p class="text-gray-400">No cars available in this category right now.</p>
+                    {% endfor %}
                 </div>
             </div>
         </section>

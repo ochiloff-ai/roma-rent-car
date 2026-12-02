@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>{{ car.name }} | Roma Rent Car</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#0d7ff2',
+                        dark: '#0a0a0a',
+                        surface: '#121212',
+                        'surface-accent': '#1e1e1e',
+                    },
+                    borderRadius: {
+                        'custom': '8px',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-sans antialiased bg-dark text-white">
+    <nav class="border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="{% url 'home' %}" class="text-xl font-bold">Roma <span class="text-brand">Rent Car</span></a>
+            <a href="{% url 'home' %}#available-cars" class="text-gray-400 hover:text-white">&larr; Back to cars</a>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-12 grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <div class="rounded-custom overflow-hidden bg-surface-accent h-80 lg:h-[420px]">
+            {% if car.get_image %}
+            <img src="{{ car.get_image }}" alt="{{ car.name }}" class="w-full h-full object-cover" />
+            {% endif %}
+        </div>
+
+        <div>
+            <span class="text-xs font-bold text-brand uppercase tracking-widest">{{ car.get_category_display }}</span>
+            <h1 class="text-4xl font-extrabold mt-2 mb-4">{{ car.name }}</h1>
+            <p class="mb-6">
+                <span class="text-3xl font-bold text-brand">${{ car.price_per_day }}</span>
+                <span class="text-gray-400">/day</span>
+            </p>
+            <p class="text-gray-300 leading-relaxed mb-8">{{ car.description }}</p>
+
+            {% if car.available %}
+            <p class="inline-block text-sm px-3 py-1 rounded-full border border-green-500 text-green-400 mb-8">Available</p>
+            {% else %}
+            <p class="inline-block text-sm px-3 py-1 rounded-full border border-red-500 text-red-400 mb-8">Not available</p>
+            {% endif %}
+
+            <div class="bg-surface border border-white/5 rounded-custom p-6">
+                <h2 class="text-xl font-bold mb-2">Want to rent this car?</h2>
+                <p class="text-gray-400 mb-4">Send us a message and we will contact you.</p>
+                <a href="{% url 'home' %}#contact"
+                    class="inline-block bg-brand hover:bg-brand/90 text-white font-bold py-3 px-6 rounded-custom">Contact us</a>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
