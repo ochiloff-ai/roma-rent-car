@@ -60,12 +60,59 @@
             <p class="inline-block text-sm px-3 py-1 rounded-full border border-red-500 text-red-400 mb-8">Not available</p>
             {% endif %}
 
+            {% for message in messages %}
+            <div class="mb-6 p-4 rounded-custom border border-green-500 bg-green-500/10 text-green-300">{{ message }}</div>
+            {% endfor %}
+
+            {% if car.available %}
+            <form method="post" class="bg-surface border border-white/5 rounded-custom p-6 space-y-4">
+                {% csrf_token %}
+                <h2 class="text-xl font-bold">Book this car</h2>
+
+                {% if form.non_field_errors %}
+                <div class="p-3 rounded-custom border border-red-500 bg-red-500/10 text-red-300 text-sm">
+                    {{ form.non_field_errors|join:" " }}
+                </div>
+                {% endif %}
+
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1" for="id_full_name">Full name</label>
+                    <input type="text" name="full_name" id="id_full_name" required maxlength="100"
+                        value="{{ form.full_name.value|default:'' }}"
+                        class="w-full bg-dark border-white/10 rounded-custom text-white" />
+                    {{ form.full_name.errors }}
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1" for="id_phone">Phone</label>
+                    <input type="text" name="phone" id="id_phone" required maxlength="20" placeholder="+998 90 123 45 67"
+                        value="{{ form.phone.value|default:'' }}"
+                        class="w-full bg-dark border-white/10 rounded-custom text-white" />
+                    {{ form.phone.errors }}
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-1" for="id_start_date">Pick-up date</label>
+                        <input type="date" name="start_date" id="id_start_date" required
+                            value="{{ form.start_date.value|default:'' }}"
+                            class="w-full bg-dark border-white/10 rounded-custom text-white" />
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-1" for="id_end_date">Return date</label>
+                        <input type="date" name="end_date" id="id_end_date" required
+                            value="{{ form.end_date.value|default:'' }}"
+                            class="w-full bg-dark border-white/10 rounded-custom text-white" />
+                    </div>
+                </div>
+                <p class="text-sm text-gray-400">Price: ${{ car.price_per_day }} per day. The total is calculated after booking.</p>
+                <button type="submit"
+                    class="w-full bg-brand hover:bg-brand/90 text-white font-bold py-3 rounded-custom">Book now</button>
+            </form>
+            {% else %}
             <div class="bg-surface border border-white/5 rounded-custom p-6">
-                <h2 class="text-xl font-bold mb-2">Want to rent this car?</h2>
-                <p class="text-gray-400 mb-4">Send us a message and we will contact you.</p>
-                <a href="{% url 'home' %}#contact"
-                    class="inline-block bg-brand hover:bg-brand/90 text-white font-bold py-3 px-6 rounded-custom">Contact us</a>
+                <h2 class="text-xl font-bold mb-2">This car is not available right now</h2>
+                <a href="{% url 'home' %}#available-cars" class="text-brand hover:underline">See other cars</a>
             </div>
+            {% endif %}
         </div>
     </main>
 </body>

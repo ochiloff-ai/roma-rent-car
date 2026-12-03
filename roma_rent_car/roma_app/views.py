@@ -1,5 +1,7 @@
-from django.shortcuts import get_object_or_404, render
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect, render
 
+from .forms import BookingForm
 from .models import Car
 
 
@@ -23,4 +25,21 @@ def home(request):
 
 def car_detail(request, car_id):
     car = get_object_or_404(Car, id=car_id)
-    return render(request, 'car_detail.html', {'car': car})
+
+    if request.method == 'POST' and car.available:
+        form = BookingForm(request.POST, car=car)
+        if form.is_valid():
+            booking = form.save(commit=False)
+            booking.car = car
+            booking.total_price = booking.days() * car.price_per_day
+            booking.save()
+            messages.success(
+                request,
+                f'Thank you, {booking.full_name}! {car.name} is booked for {booking.days()} days. '
+                f'Total: ${booking.total_price}.'
+            )
+            return redirect('car_detail', car_id=car.id)
+    else:
+        form = BookingForm(car=car)
+
+    return render(request, 'car_detail.html', {'car': car, 'form': form})
